@@ -1,6 +1,12 @@
-﻿namespace InventoryManagement.API.Data
+﻿using InventoryManagement.API.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace InventoryManagement.API.Data
 {
-    public class ApplicationDbContext
+    public class ApplicationDbContext : DbContext
     {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
+
+        
     }
 }

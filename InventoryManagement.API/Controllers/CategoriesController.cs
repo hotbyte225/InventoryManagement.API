@@ -75,5 +75,29 @@ namespace InventoryManagement.API.Controllers
             return NoContent();
         }
 
+        [HttpGet("by-name/categoryName/Products")]
+        public async Task<ActionResult<IEnumerable<Product>>> GetProductsByCategoryName(string categoryName)
+        {
+            var normalizedName = categoryName.Trim().ToLower();
+
+            var categoryId = await _context.Categories
+                .AsNoTracking()
+                .Where(c => c.Name.ToLower() == normalizedName)
+                .Select(c => (int?)c.Id)
+                .FirstOrDefaultAsync();
+
+            if (categoryId is null)
+            {
+                return NotFound($"Category '{normalizedName}' was not found!");
+            }
+
+            var product = await _context.Products
+                .AsNoTracking()
+                .Where(p => p.CategoryId == categoryId.Value)
+                .ToListAsync();
+
+            return Ok(product);
+
+        }
     }
 }

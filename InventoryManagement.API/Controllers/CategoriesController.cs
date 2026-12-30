@@ -60,5 +60,20 @@ namespace InventoryManagement.API.Controllers
         }
 
 
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> DeleteCategory(int id)
+        {
+            var category = await _context.Categories.FindAsync(id);
+            if (category is null)
+            {
+                return NotFound($"Id = {id} category not found. Please check category Id!");
+            }
+
+            _context.Categories.Remove(category);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+
     }
 }

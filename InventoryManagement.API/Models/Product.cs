@@ -8,10 +8,10 @@ namespace InventoryManagement.API.Models
 
         [Required]
         [StringLength(50, MinimumLength = 5)]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
         [StringLength(10, MinimumLength = 5)]
-        public string SKU { get; set; }
+        public string? SKU { get; set; }
 
         [Range(0.01,100000.0)]
         public decimal Price { get; set; }
@@ -21,6 +21,7 @@ namespace InventoryManagement.API.Models
         
         public int CategoryId { get; set; }
         
-        public DateTime CreatedAt { get; set; }
+
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }

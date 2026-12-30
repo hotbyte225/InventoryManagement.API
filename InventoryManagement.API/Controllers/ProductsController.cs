@@ -47,5 +47,26 @@ namespace InventoryManagement.API.Controllers
             await _context.SaveChangesAsync();
             return Ok(product);
         }
+
+        [HttpPut("id:int")]
+
+        public async Task<IActionResult> UpdateProduct(int id, [FromBody] UpdateProductDto dto)
+        {
+            var product = await _context.Products.FindAsync(id);
+
+            if (product is null)
+            {
+                NotFound();
+            }
+
+            product.Name = dto.Name;
+            product.SKU = dto.SKU;
+            product.Price = dto.Price;
+            product.Quantity = dto.Quantity;
+            product.CategoryId = dto.CategoryId;
+
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
     }
 }

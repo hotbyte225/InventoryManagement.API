@@ -26,8 +26,14 @@ namespace InventoryManagement.API.Controllers
 
         [HttpPost]
 
-        public async Task<ActionResult<IEnumerable<Category>>> CreateCategory(Category category)
+        public async Task<ActionResult<IEnumerable<Category>>> CreateCategory([FromBody] CreateCategoryDto dto)
         {
+            var category = new Category()
+            {
+                Name = dto.Name,
+                Description = dto.Description
+            };
+
             _context.Categories.Add(category);
             await _context.SaveChangesAsync();
             return Ok(category);

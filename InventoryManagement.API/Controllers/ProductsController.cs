@@ -1,6 +1,51 @@
-﻿namespace InventoryManagement.API.Controllers
+﻿using InventoryManagement.API.Data;
+using InventoryManagement.API.DTOs.Products;
+using InventoryManagement.API.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace InventoryManagement.API.Controllers
 {
-    public class ProductsController
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ProductsController : ControllerBase
     {
+        private readonly ApplicationDbContext _context;
+        public ProductsController(ApplicationDbContext content)
+        {
+            _context = content;
+        }
+
+        [HttpGet]
+
+        public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
+        {
+            return await _context.Products.ToListAsync();
+        }
+
+
+        [HttpPost]
+
+        public async Task<ActionResult<IEnumerable<Product>>> CreateProduct(CreateProductDto dto)
+        {
+            var categoryExist = await _context.Categories.AnyAsync(c => c.Id == dto.CategoryId);
+
+            if (!categoryExist)
+            {
+                return BadRequest($"Id = {dto.CategoryId} category was not found. Please create category first!");
+            }
+
+            var product = new Product()
+            {
+                Name = dto.Name,
+                SKU = dto.SKU,
+                Price = dto.Price,
+                Quantity = dto.Quantity,
+                CategoryId = dto.CategoryId
+            };
+            _context.Products.Add(product);
+            await _context.SaveChangesAsync();
+            return Ok(product);
+        }
     }
 }

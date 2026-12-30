@@ -45,8 +45,23 @@ namespace InventoryManagement.API.Controllers
             };
             _context.Products.Add(product);
             await _context.SaveChangesAsync();
-            return Ok(product);
+            return CreatedAtAction(nameof(GetProductById), new { id = product.Id }, product);
         }
+
+        [HttpGet("id:int")]
+        public async Task<ActionResult<Product>> GetProductById(int id)
+        {
+            var product = await _context.Products.FindAsync(id);
+            if (product == null)
+            {
+                return NotFound("Product not found!");
+            }
+
+            return product;
+        }
+
+
+
 
         [HttpPut("id:int")]
 

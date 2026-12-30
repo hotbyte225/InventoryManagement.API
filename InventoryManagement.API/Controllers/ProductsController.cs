@@ -48,7 +48,7 @@ namespace InventoryManagement.API.Controllers
             return CreatedAtAction(nameof(GetProductById), new { id = product.Id }, product);
         }
 
-        [HttpGet("id:int")]
+        [HttpGet("{id:int}")]
         public async Task<ActionResult<Product>> GetProductById(int id)
         {
             var product = await _context.Products.FindAsync(id);
@@ -63,7 +63,7 @@ namespace InventoryManagement.API.Controllers
 
 
 
-        [HttpPut("id:int")]
+        [HttpPut("{id:int}")]
 
         public async Task<IActionResult> UpdateProduct(int id, [FromBody] UpdateProductDto dto)
         {
@@ -85,7 +85,7 @@ namespace InventoryManagement.API.Controllers
         }
 
 
-        [HttpDelete("id:int")]
+        [HttpDelete("{id:int}")]
 
         public async Task<IActionResult> DeleteProduct(int id) {
             var product = await _context.Products.FindAsync(id);

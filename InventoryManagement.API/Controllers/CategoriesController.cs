@@ -1,4 +1,5 @@
 ﻿using InventoryManagement.API.Data;
+using InventoryManagement.API.DTOs.Categories;
 using InventoryManagement.API.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -31,6 +32,27 @@ namespace InventoryManagement.API.Controllers
             await _context.SaveChangesAsync();
             return Ok(category);
         }
+
+        [HttpPut("{id:int}")]
+
+        public async Task<IActionResult> UpdateCategory(int id, [FromBody] UpdateCategoryDto dto)
+        {
+            var category = await _context.Categories.FindAsync(id);
+
+            if (category is null)
+            {
+                return NotFound($"Id = {id} not found. Please check category Id!");
+            }
+
+            category.Name = dto.Name;
+            category.Description = dto.Description;
+
+            await _context.SaveChangesAsync();
+            return NoContent();
+
+
+        }
+
 
     }
 }
